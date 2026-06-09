@@ -1,0 +1,20 @@
+﻿services:
+  airflow:
+    build: .
+    container_name: fx-pipeline-airflow
+    env_file:
+      - airflow-local.env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      PYTHONPATH: /opt/airflow/plugins
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC
+      AIRFLOW_HOME: /opt/airflow
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./plugins:/opt/airflow/plugins
+      - ./logs:/opt/airflow/logs
+    ports:
+      - "8080:8080"
+    command: airflow standalone
